@@ -1,8 +1,9 @@
 Basicly, the whole logic is like this.
 
-1. pop up the hardware interface: run gazebo for virtual simulation and run robotHW for real world execution.
-2. spawn controllers using controller_manage, launch multiple controllers at once using launch file.
-3. send command from top layer application like moveit or send directly from command line to move the robot in either simulation or real world.
+- 1. pop up the hardware interface: run gazebo for virtual simulation or run robotHW for real world execution.
+  - the gazebo will create a controller_manager service for other nodes to create controllers.
+- 2. spawn controllers using controller_manage service, launch multiple controllers at once using launch file.
+- 3. send command from top layer application like moveit or send directly from command line to move the robot in either simulation or real world.
 
 note: the whole process has nothing to do with rviz.
 
@@ -10,8 +11,9 @@ note: the whole process has nothing to do with rviz.
 
 in order to use ros control, the urdf file must have transmission tag to define the relationship between joint and servo motor.
 
-1. define transmission in urdf, where you define the controller type
-2. write a launch file to spawn all the controllers using controller_manager spawner.
+1. define transmission in urdf, where you define the controller type for the robot in simulation
+2. define control.yaml where we define the controller type that will be loaded into parameter server.
+3. write a launch file to spawn all the controllers using controller_manager spawner, this will spawn controller using value in parameter server.
 
 ## Problems:
 1.could not find any executable in controller_manager package. I found that executable are installed under /opt/ros/kinetic/lib/controller_manager/ while rosrun find executable under/opt/ros/kinetic/share/controller_manager/. so I solved this using:
