@@ -1,0 +1,1 @@
+in order to use ros control, the urdf file must have transmission tag to define the relationship between joint and servo motor.
