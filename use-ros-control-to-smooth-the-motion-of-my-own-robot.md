@@ -25,3 +25,14 @@ this is because the gazebo ros control was not installed and the gazebo can not 
 This is solved by:
 
 sudo apt install ros-kinetic-gazebo-ros-control
+
+in robot urdf, it is mandatary to add gazebo-ros-control plugin so that gazebo will launch controller_manager service when spawning the robot model into gazebo.
+
+''' html
+  <gazebo>
+    <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+      <robotNamespace>/rrbot</robotNamespace>
+      <robotSimType>gazebo_ros_control/DefaultRobotHWSim</robotSimType>
+    </plugin>
+  </gazebo>
+'''
