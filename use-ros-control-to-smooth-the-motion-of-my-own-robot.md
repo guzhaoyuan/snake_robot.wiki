@@ -1,7 +1,3 @@
-# use ros control to smooth the motion of my own robot
-
-in order to use ros control, the urdf file must have transmission tag to define the relationship between joint and servo motor.
-
 Basicly, the whole logic is like this.
 
 1. pop up the hardware interface: run gazebo for virtual simulation and run robotHW for real world execution.
@@ -11,6 +7,8 @@ Basicly, the whole logic is like this.
 note: the whole process has nothing to do with rviz.
 
 ## how to write controllers
+
+in order to use ros control, the urdf file must have transmission tag to define the relationship between joint and servo motor.
 
 1. define transmission in urdf, where you define the controller type
 2. write a launch file to spawn all the controllers using controller_manager spawner.
