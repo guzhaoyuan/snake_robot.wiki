@@ -1,4 +1,6 @@
-Basicly, the whole logic is like this.
+## Steps
+
+Basicly, the whole procedure is like this.
 
 - 1. pop up the hardware interface: run gazebo for virtual simulation or run robotHW for real world execution.
   - the gazebo will create a controller_manager service for other nodes to create controllers.
@@ -7,7 +9,7 @@ Basicly, the whole logic is like this.
 
 note: the whole process has nothing to do with rviz.
 
-## how to write controllers
+## Create controllers
 
 in order to use ros control, the urdf file must have transmission tag to define the relationship between joint and servo motor.
 
