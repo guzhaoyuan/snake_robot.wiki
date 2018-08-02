@@ -4,4 +4,4 @@ Basicly, what we need to do is just setup our robot using moveit's setup_assista
 
 then we just need to pack our service call and ask the move_group service to compute fk and ik these for us.
 
-In this repo, I make the snake end to move in circle, which require IK calculation for each point in the circle. I made a demo about how to call the service and then publish the result to /joint_states to move the robot in rviz. Drive the real robot is almost the same because ros control listen to the same topic /joint_states.
+In this repo, I make the snake end to move in circle, which require IK calculation for each point in the circle. I made a demo about how to call the service and then publish the result to /joint_states to move the robot in rviz. To drive the real robot, also need to publish the IK result to topic that ros controller listen to, which is implemented in circle_TwoJointPublisher.cpp
