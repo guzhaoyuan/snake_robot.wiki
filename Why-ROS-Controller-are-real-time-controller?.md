@@ -16,4 +16,8 @@ when everything start to working properly. A control loop would include the foll
 3. Since we do not involve the IK service in every loop, we just give the IK answer to the loop whenever there is an answer. There's only very little amount of calculation, could be super fast. less the 0.5ms.
 4. write() is also a depend on IO speed, maybe 1ms or less.
 
-so the loop rate is confined by read() and write, and both could be fast. So using ros control could achieve real-time. *The Core reason is that the most time consuming process - FK&IK happens occasionally and is not involved in every loop.* In previous projects, we wait until the command is calculated. But now, we interpolate between upper level commands with PID command to smooth the trajectory as well as increase the band width(control loop rate).
+so the loop rate is confined by read() and write, and both could be fast. So using ros control could achieve real-time. 
+
+*The Core reason is that the most time consuming process - FK&IK happens occasionally and is not involved in every loop.* 
+
+In previous projects, we wait until the command is calculated. But now, we interpolate between upper level commands with PID command to smooth the trajectory as well as increase the band width(control loop rate).
