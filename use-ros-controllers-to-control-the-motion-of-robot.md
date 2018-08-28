@@ -3,7 +3,10 @@
 Basicly, the whole procedure is like this.
 
 - 1. pop up the hardware interface: run gazebo for virtual simulation or run robotHW for real world execution.
-  - the gazebo will create a controller_manager service for other nodes to create controllers.
+
+  - gazebo will create a controller_manager service for other nodes to create controllers.
+  - robotHW can also create a controller_manager service(using controller_manager API) for other nodes to create controllers.
+
 - 2. spawn controllers using controller_manage service, launch multiple controllers at once using launch file.
 - 3. send command from top layer application like moveit or send directly from command line to move the robot in either simulation or real world.
 
